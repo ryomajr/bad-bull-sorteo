@@ -141,7 +141,7 @@
 
       <!-- Load/Replace Local Bull Logo Image -->
       <label for="imageUploadInput"
-        class="cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-neutral-200 bg-white/90 hover:border-[#ff007f] hover:text-[#ff007f] transition flex items-center gap-1.5 shadow-sm"
+        class="hidden cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-neutral-200 bg-white/90 hover:border-[#ff007f] hover:text-[#ff007f] transition flex items-center gap-1.5 shadow-sm"
         title="Cargar o reemplazar la imagen exacta del logo de Bad Bull">
         <span>🖼️</span>
         <span>Cargar logo</span>
@@ -153,23 +153,6 @@
   <!-- Main Stage: Bad Bull Image + Centered Interactive Roulette inside his wheel -->
   <main class="flex-1 flex flex-col items-center justify-center px-2 sm:px-4 relative w-full max-w-5xl mx-auto">
 
-    <!-- Winner Banner (Hidden until spin completes) -->
-    <div id="winnerBanner"
-      class="hidden mb-2 w-full max-w-md px-5 py-2.5 rounded-2xl bg-neutral-950 text-white border-2 border-[#ff007f] shadow-2xl shadow-pink-500/30 flex items-center justify-between gap-3 z-40 transition-all">
-      <div class="flex items-center gap-3">
-        <span class="text-2xl sm:text-3xl animate-bounce">🏆</span>
-        <div>
-          <p class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#ff1493]">¡Ganador de la Cesta!</p>
-          <p class="text-sm sm:text-base font-extrabold leading-tight">
-            Número premiado: <span id="winnerNumberText" class="text-[#ff007f] text-lg sm:text-xl font-black ml-1">--</span>
-          </p>
-        </div>
-      </div>
-      <button id="closeBannerBtn" type="button"
-        class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#ff007f] text-white transition">
-        ✕
-      </button>
-    </div>
 
     <!-- Container preserving the Bad Bull image aspect ratio cleanly -->
     <div id="bullStage" class="relative w-full max-w-[560px] aspect-[4/4.35] flex items-center justify-center mx-auto select-none">
@@ -227,6 +210,24 @@
 
     </div>
 
+    <!-- Winner Banner (Hidden until spin completes) -->
+    <div id="winnerBanner"
+      class="hidden mb-2 w-full max-w-md px-5 py-2.5 rounded-2xl bg-neutral-950 text-white border-2 border-[#ff007f] shadow-2xl shadow-pink-500/30 flex items-center justify-between gap-3 z-40 transition-all">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl animate-bounce">🏆</span>
+        <div>
+          <p class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#ff1493]">¡Ganador de la Cesta!</p>
+          <p class="text-sm sm:text-base font-extrabold leading-tight">
+            Número premiado: <span id="winnerNumberText" class="text-[#ff007f] text-lg sm:text-xl font-black ml-1">--</span>
+          </p>
+        </div>
+      </div>
+      <button id="closeBannerBtn" type="button"
+        class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#ff007f] text-white transition">
+        ✕
+      </button>
+    </div>
+
     <!-- Action Button Directly Below Wheel / Above Feet Numbers -->
     <div class="flex items-center justify-center gap-3 mt-1 mb-2 z-30">
       <button id="spinBtn" type="button"
@@ -257,7 +258,7 @@
 
       <!-- Compact, neat horizontal grid/pill layout for all 57 exact numbers -->
       <div id="numbersGrid"
-        class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-2 rounded-2xl bg-neutral-50 border border-neutral-200/80 shadow-inner">
+          class="flex flex-wrap items-center justify-center gap-0.5 sm:gap-1 py-1 px-1.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 shadow-inner">
         <!-- Populated by JavaScript with the exact 57 numbers -->
       </div>
     </div>
@@ -316,7 +317,7 @@
         pill.textContent = num;
         pill.dataset.number = num;
         pill.className =
-          'number-pill w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[11px] sm:text-xs font-extrabold ' +
+          'number-pill w-5 h-5 sm:w-6 sm:h-6 rounded-full text-[9px] sm:text-[10px] font-extrabold ' +
           'flex items-center justify-center bg-white text-neutral-800 border border-neutral-200 ' +
           'shadow-sm select-none cursor-default';
         numbersGrid.appendChild(pill);
