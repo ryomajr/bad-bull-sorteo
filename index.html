@@ -130,7 +130,7 @@
     </div>
 
     <!-- Unobtrusive Controls (Top-Right) -->
-    <div class="flex items-center gap-2">
+    <div class=" hidden flex items-center gap-2">
       <!-- Sound Toggle -->
       <button id="soundToggleBtn" type="button"
         class="px-3 py-1.5 rounded-full text-xs font-bold border border-neutral-200 bg-white/90 hover:border-[#ff007f] hover:text-[#ff007f] transition flex items-center gap-1.5 shadow-sm"
@@ -192,7 +192,7 @@
         <div class="w-[90%] h-[90%] rounded-full bg-white/95 backdrop-blur-xs shadow-inner flex flex-col items-center justify-center relative border border-pink-100">
           <!-- Status label -->
           <span id="rouletteStatus" class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest text-neutral-400 mb-0.5">
-            Cesta
+            
           </span>
 
           <!-- Big Bold Active Number -->
@@ -374,7 +374,7 @@
       winnerNumber = null;
       activeNumberDisplay.textContent = '--';
       activeNumberDisplay.style.color = '#111111';
-      rouletteStatus.textContent = 'Cesta';
+      rouletteStatus.textContent = '';
       winnerSubLabel.classList.add('hidden');
       winnerBanner.classList.add('hidden');
       spinnerRing.classList.remove('spinner-ring-active');
@@ -480,7 +480,7 @@
       // Reset previous winner visuals
       clearHighlights();
       spinBtn.disabled = true;
-      rouletteStatus.textContent = 'Girando...';
+      rouletteStatus.textContent = '';
       spinnerRing.classList.add('spinner-ring-active');
 
       // Pick a genuinely random winning number from the exact 57 numbers
@@ -514,7 +514,7 @@
           winnerNumber = chosenWinner;
           highlightNumber(chosenWinner, true);
           spinnerRing.classList.remove('spinner-ring-active');
-          rouletteStatus.textContent = 'Cesta';
+          rouletteStatus.textContent = '';
           winnerSubLabel.classList.remove('hidden');
 
           // Show Celebration Banner
